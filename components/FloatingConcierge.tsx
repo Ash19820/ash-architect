@@ -25,7 +25,7 @@ const CONCIERGE_CONFIG = {
   whatsappGreeting: "Hi ARUN Architects! I'd like to schedule a consultation.",
   includeSaturday: true,
   includeSunday: false,
-  daysToShow: 5,
+  daysToShow: 4,
   timeSlots: [
     { label: "10:00 AM", hour24: 10, minute: 0 },
     { label: "12:30 PM", hour24: 12, minute: 30 },
@@ -209,6 +209,9 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
 
   const [showEmail, setShowEmail] = useState(false);
   const [showNote, setShowNote] = useState(false);
+  const [isCustomDate, setIsCustomDate] = useState(false);
+  const [customDateIso, setCustomDateIso] = useState("");
+  const [minDateIso, setMinDateIso] = useState("");
 
   const [appt, setAppt] = useState({
     topic: "Studio Consultation",
@@ -240,6 +243,11 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
     );
     setAvailableDays(days);
     setAppt((prev) => ({ ...prev, date: prev.date || days[0]?.label || "" }));
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    setMinDateIso(
+      `${tomorrow.getFullYear()}-${pad2(tomorrow.getMonth() + 1)}-${pad2(tomorrow.getDate())}`
+    );
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
       if (tz) setTimezone(tz);
@@ -309,6 +317,11 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
   const isValidEmail = (raw: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.trim());
 
   const validateAppointment = (): boolean => {
+    if (isCustomDate && !customDateIso) {
+      setSendError("Please select your preferred custom date.");
+      return false;
+    }
+
     if (appt.name.trim().length < 2) {
       setSendError("Please enter your name.");
       return false;
@@ -405,7 +418,25 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
     }
   };
 
-  const selectedDayObj = availableDays.find((d) => d.label === appt.date) || availableDays[0];
+  const customDayObj: DayOption | undefined =
+    isCustomDate && customDateIso
+      ? (() => {
+          const [y, m, d] = customDateIso.split("-").map(Number);
+          if (!y || !m || !d) return undefined;
+          const dt = new Date(y, m - 1, d);
+          return {
+            label: appt.date,
+            weekday: dt.toLocaleDateString("en-IN", { weekday: "short" }),
+            shortDate: dt.toLocaleDateString("en-IN", { day: "numeric", month: "short" }),
+            year: y,
+            month: m,
+            day: d,
+          };
+        })()
+      : undefined;
+
+  const selectedDayObj =
+    customDayObj || availableDays.find((d) => d.label === appt.date) || availableDays[0];
   const selectedSlotObj =
     CONCIERGE_CONFIG.timeSlots.find((s) => s.label === appt.time) ||
     CONCIERGE_CONFIG.timeSlots[0];
@@ -535,7 +566,7 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                 {/* Direct Appointment Booking Form */}
                 {view === "book" && (
                   <form onSubmit={handleConfirmAppointment} className="space-y-4">
-                    {/* Preferred Day (5 upcoming days on 1 clean row) */}
+                    {/* Preferred Day (4 upcoming days + Custom date option on 1 clean row) */}
                     {availableDays.length > 0 && (
                       <div className="space-y-2">
                         <span className="text-xs font-medium text-zinc-300 block">
@@ -543,12 +574,15 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                         </span>
                         <div className="grid grid-cols-5 gap-1.5">
                           {availableDays.map((day) => {
-                            const active = appt.date === day.label;
+                            const active = !isCustomDate && appt.date === day.label;
                             return (
                               <button
                                 key={day.label}
                                 type="button"
-                                onClick={() => setAppt({ ...appt, date: day.label })}
+                                onClick={() => {
+                                  setIsCustomDate(false);
+                                  setAppt({ ...appt, date: day.label });
+                                }}
                                 className={`min-h-[50px] rounded-lg px-1 py-1.5 border flex flex-col items-center justify-center leading-tight transition-colors cursor-pointer ${
                                   active
                                     ? "border-[#9BD4D7] bg-[#9BD4D7]/15 text-white font-medium"
@@ -564,7 +598,64 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                               </button>
                             );
                           })}
+
+                          {/* 5th Slot: Custom Date Picker Toggle */}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsCustomDate(true);
+                              if (!customDateIso && minDateIso) {
+                                setCustomDateIso(minDateIso);
+                                const [y, m, d] = minDateIso.split("-").map(Number);
+                                const dt = new Date(y, m - 1, d);
+                                setAppt({
+                                  ...appt,
+                                  date: dt.toLocaleDateString("en-IN", {
+                                    weekday: "short",
+                                    month: "short",
+                                    day: "numeric",
+                                  }),
+                                });
+                              }
+                            }}
+                            className={`min-h-[50px] rounded-lg px-1 py-1.5 border flex flex-col items-center justify-center leading-tight transition-colors cursor-pointer ${
+                              isCustomDate
+                                ? "border-[#9BD4D7] bg-[#9BD4D7]/15 text-white font-medium"
+                                : "border-white/10 text-zinc-400 hover:text-white hover:border-white/25"
+                            }`}
+                          >
+                            <Calendar className="w-3.5 h-3.5 text-[#9BD4D7] opacity-90" />
+                            <span className="text-[11px] font-medium mt-1 whitespace-nowrap">
+                              Custom
+                            </span>
+                          </button>
                         </div>
+
+                        {isCustomDate && (
+                          <input
+                            type="date"
+                            min={minDateIso}
+                            value={customDateIso}
+                            onChange={(e) => {
+                              const iso = e.target.value;
+                              setCustomDateIso(iso);
+                              if (iso) {
+                                const [y, m, d] = iso.split("-").map(Number);
+                                const dt = new Date(y, m - 1, d);
+                                setAppt({
+                                  ...appt,
+                                  date: dt.toLocaleDateString("en-IN", {
+                                    weekday: "short",
+                                    month: "short",
+                                    day: "numeric",
+                                  }),
+                                });
+                              }
+                            }}
+                            aria-label="Choose custom date"
+                            className="w-full min-h-[44px] rounded-lg bg-[#060606]/80 border border-[#9BD4D7]/50 px-3.5 py-2 text-base sm:text-sm text-white focus:outline-none focus:border-[#9BD4D7] [color-scheme:dark] transition-colors"
+                          />
+                        )}
                       </div>
                     )}
 
