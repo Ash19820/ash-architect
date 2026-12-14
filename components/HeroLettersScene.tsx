@@ -56,16 +56,22 @@ export function HeroLettersScene() {
     roomEnv.dispose();
     pmremGenerator.dispose();
 
-    // --- Material: Deep Smoked Gunmetal Chrome ---
-    const chromeMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x2c3036,
-      metalness: 0.94,
-      roughness: 0.14,
+    // --- Material: Anodized Obsidian Chrome with Subtle Cyan Iridescence ---
+    const baseMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0x22262c,
+      metalness: 0.92,
+      roughness: 0.16,
       clearcoat: 1.0,
       clearcoatRoughness: 0.08,
       reflectivity: 0.95,
-      specularIntensity: 1.3,
-      envMapIntensity: 0.55,
+      specularIntensity: 1.35,
+      envMapIntensity: 0.5,
+      iridescence: 0.35,
+      iridescenceIOR: 1.3,
+      sheen: 0.35,
+      sheenColor: new THREE.Color(0x9bd4d7),
+      emissive: new THREE.Color(0x9bd4d7),
+      emissiveIntensity: 0,
     });
 
     // --- Geometry Generation for Letters: A, R, U, N ---
@@ -234,8 +240,13 @@ export function HeroLettersScene() {
     const lettersGroup = new THREE.Group();
     scene.add(lettersGroup);
 
+    const letterMaterials: THREE.MeshPhysicalMaterial[] = [];
+
     letterConfigs.forEach((cfg) => {
-      const mesh = new THREE.Mesh(cfg.geom, chromeMaterial);
+      const mat = baseMaterial.clone();
+      letterMaterials.push(mat);
+
+      const mesh = new THREE.Mesh(cfg.geom, mat);
       mesh.scale.setScalar(baseScale);
       mesh.position.copy(cfg.pos);
       mesh.rotation.copy(cfg.rot);
@@ -258,28 +269,28 @@ export function HeroLettersScene() {
       });
     });
 
-    // --- Architectural Studio Lighting ---
-    // Key Light: Intense cool white highlight from top left
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.2);
+    // --- Architectural Studio Lighting (Warm Tungsten Key + Signature Cyan Rim) ---
+    // Key Light: Warm architectural highlight from top left
+    const keyLight = new THREE.DirectionalLight(0xf3eadc, 2.6);
     keyLight.position.set(-10, 14, 10);
     scene.add(keyLight);
 
-    // Rim/Cyan Accent Light: Signature studio hue from bottom right
-    const fillLight = new THREE.DirectionalLight(0x9bd4d7, 2.2);
+    // Rim/Cyan Accent Light: Signature #9BD4D7 studio hue from bottom right
+    const fillLight = new THREE.DirectionalLight(0x9bd4d7, 3.2);
     fillLight.position.set(12, -8, 8);
     scene.add(fillLight);
 
-    // Backlight: Razor sharp silhouette carve
-    const backLight = new THREE.DirectionalLight(0xffffff, 2.8);
+    // Backlight: Cool silhouette carve
+    const backLight = new THREE.DirectionalLight(0xc8e4e6, 2.4);
     backLight.position.set(0, 4, -12);
     scene.add(backLight);
 
     // Subtle front ambient fill
-    const ambientLight = new THREE.AmbientLight(0x111115, 1.2);
+    const ambientLight = new THREE.AmbientLight(0x16191f, 1.2);
     scene.add(ambientLight);
 
     // Point Light for immediate specular glint on letters
-    const pointLight = new THREE.PointLight(0xffffff, 1.5, 20);
+    const pointLight = new THREE.PointLight(0xffffff, 1.2, 20);
     pointLight.position.set(0, 0, 7);
     scene.add(pointLight);
 
@@ -292,6 +303,7 @@ export function HeroLettersScene() {
     const dragOffset = new THREE.Vector3();
 
     let draggedLetter: LetterData | null = null;
+    let hoveredLetter: LetterData | null = null;
     let isDragging = false;
     let lastDragPoint = new THREE.Vector3();
 
@@ -360,7 +372,14 @@ export function HeroLettersScene() {
         // Hover detection
         raycaster.setFromCamera(mouse, camera);
         const intersects = raycaster.intersectObjects(letterMeshes, false);
-        container.style.cursor = intersects.length > 0 ? "grab" : "default";
+        if (intersects.length > 0) {
+          const hitMesh = intersects[0].object as THREE.Mesh;
+          hoveredLetter = letters.find((l) => l.mesh === hitMesh) ?? null;
+          container.style.cursor = "grab";
+        } else {
+          hoveredLetter = null;
+          container.style.cursor = "default";
+        }
       }
     };
 
@@ -445,12 +464,14 @@ export function HeroLettersScene() {
     };
     window.addEventListener("resize", handleResize);
 
-    // --- Animation Loop ---
-    let animationFrameId: number;
+    // --- Animation Loop (Pauses when Hero is scrolled offscreen) ---
+    let animationFrameId = 0;
+    let isInView = true;
     const startTime = performance.now();
     const currentMouse = new THREE.Vector2();
 
     const animate = () => {
+      if (!isInView) return;
       animationFrameId = requestAnimationFrame(animate);
       const elapsedTime = (performance.now() - startTime) * 0.001;
 
@@ -462,8 +483,20 @@ export function HeroLettersScene() {
       lettersGroup.rotation.x = -currentMouse.y * 0.08;
 
       letters.forEach((item) => {
+        const isActive = item === draggedLetter;
+        const isHovered = item === hoveredLetter;
+        const mat = item.mesh.material as THREE.MeshPhysicalMaterial;
+
+        // Tactile hover / drag feedback: gentle swell + subtle cyan rim glow
+        const targetScale = isActive ? baseScale * 1.08 : isHovered ? baseScale * 1.05 : baseScale;
+        const nextScale = item.mesh.scale.x + (targetScale - item.mesh.scale.x) * 0.12;
+        item.mesh.scale.setScalar(nextScale);
+
+        const targetEmissive = isActive ? 0.22 : isHovered ? 0.1 : 0;
+        mat.emissiveIntensity += (targetEmissive - mat.emissiveIntensity) * 0.12;
+
         // If this letter is not actively being dragged, apply floating physics
-        if (item !== draggedLetter) {
+        if (!isActive) {
           // Floating wave offset
           const floatY =
             Math.sin(elapsedTime * item.floatSpeed + item.phaseOffset) *
@@ -501,10 +534,26 @@ export function HeroLettersScene() {
       renderer.render(scene, camera);
     };
 
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true;
+        if (visible && !isInView) {
+          isInView = true;
+          animate();
+        } else if (!visible) {
+          isInView = false;
+          cancelAnimationFrame(animationFrameId);
+        }
+      },
+      { threshold: 0.05 }
+    );
+    observer.observe(container);
+
     animate();
 
     // --- Cleanup ---
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(animationFrameId);
       container.removeEventListener("mousedown", handlePointerDown);
       window.removeEventListener("mousemove", handlePointerMove);
@@ -517,7 +566,8 @@ export function HeroLettersScene() {
       letterMeshes.forEach((mesh) => {
         mesh.geometry.dispose();
       });
-      chromeMaterial.dispose();
+      letterMaterials.forEach((mat) => mat.dispose());
+      baseMaterial.dispose();
       envRenderTarget.dispose();
       renderer.dispose();
 
