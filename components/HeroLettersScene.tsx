@@ -44,28 +44,28 @@ export function HeroLettersScene() {
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.35;
+    renderer.toneMappingExposure = 1.1;
     container.appendChild(renderer.domElement);
 
-    // Studio environment map so metallic tubular letters catch soft reflections across every curve
+    // Studio environment map so metallic tubular letters catch subtle reflections without washing out
     const pmremGenerator = new THREE.PMREMGenerator(renderer);
     const roomEnv = new RoomEnvironment();
     const envRenderTarget = pmremGenerator.fromScene(roomEnv, 0.04);
     scene.environment = envRenderTarget.texture;
-    scene.environmentIntensity = 0.75;
+    scene.environmentIntensity = 0.42;
     roomEnv.dispose();
     pmremGenerator.dispose();
 
-    // --- Material: Brushed Titanium / Liquid Chrome ---
+    // --- Material: Deep Smoked Gunmetal Chrome ---
     const chromeMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x6e7681,
-      metalness: 0.88,
-      roughness: 0.18,
+      color: 0x2c3036,
+      metalness: 0.94,
+      roughness: 0.14,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.1,
+      clearcoatRoughness: 0.08,
       reflectivity: 0.95,
-      specularIntensity: 1.5,
-      envMapIntensity: 1.15,
+      specularIntensity: 1.3,
+      envMapIntensity: 0.55,
     });
 
     // --- Geometry Generation for Letters: A, R, U, N ---
