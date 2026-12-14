@@ -12,6 +12,7 @@ import {
   Loader2,
   Clock,
   Download,
+  Plus,
 } from "lucide-react";
 
 const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
@@ -206,6 +207,9 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
   const [availableDays, setAvailableDays] = useState<DayOption[]>([]);
   const [timezone, setTimezone] = useState("IST");
 
+  const [showEmail, setShowEmail] = useState(false);
+  const [showNote, setShowNote] = useState(false);
+
   const [appt, setAppt] = useState({
     topic: "Studio Consultation",
     date: "",
@@ -213,6 +217,7 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
     name: "",
     phone: "",
     email: "",
+    notes: "",
   });
 
   const [isSending, setIsSending] = useState(false);
@@ -295,6 +300,7 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
       `Name: ${appt.name.trim()}`,
       appt.phone.trim() ? `Mobile / WhatsApp: ${appt.phone.trim()}` : null,
       appt.email.trim() ? `Email: ${appt.email.trim()}` : null,
+      appt.notes.trim() ? `Note: ${appt.notes.trim()}` : null,
     ]
       .filter(Boolean)
       .join("\n");
@@ -589,7 +595,7 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                       </div>
                     </div>
 
-                    {/* Minimal 3-Field Contact Details (16px on mobile prevents iOS Safari auto-zoom) */}
+                    {/* Minimal Contact Details + Progressive Optional Fields */}
                     <div className="space-y-2.5 pt-3 border-t border-white/10">
                       <span className="text-xs font-medium text-zinc-300 block">
                         Your Details
@@ -621,15 +627,81 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                           }`}
                         />
                       </div>
-                      <input
-                        type="email"
-                        inputMode="email"
-                        autoComplete="email"
-                        placeholder="Email (Optional)"
-                        value={appt.email}
-                        onChange={(e) => setAppt({ ...appt, email: e.target.value })}
-                        className="w-full min-h-[44px] rounded-lg bg-[#060606]/80 border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#9BD4D7]/60 transition-colors"
-                      />
+
+                      {showEmail && (
+                        <div className="relative flex items-center">
+                          <input
+                            type="email"
+                            inputMode="email"
+                            autoComplete="email"
+                            autoFocus
+                            placeholder="Email address"
+                            value={appt.email}
+                            onChange={(e) => setAppt({ ...appt, email: e.target.value })}
+                            className="w-full min-h-[44px] rounded-lg bg-[#060606]/80 border border-white/20 pl-3.5 pr-10 py-2.5 text-base sm:text-sm text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#9BD4D7]/70 transition-colors"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowEmail(false);
+                              setAppt({ ...appt, email: "" });
+                            }}
+                            aria-label="Remove email"
+                            className="absolute right-1 min-w-[36px] min-h-[36px] flex items-center justify-center text-zinc-400 hover:text-white cursor-pointer"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
+
+                      {showNote && (
+                        <div className="relative flex items-center">
+                          <input
+                            type="text"
+                            autoFocus
+                            placeholder="Quick note (city, site, or timing)"
+                            value={appt.notes}
+                            onChange={(e) => setAppt({ ...appt, notes: e.target.value })}
+                            className="w-full min-h-[44px] rounded-lg bg-[#060606]/80 border border-white/20 pl-3.5 pr-10 py-2.5 text-base sm:text-sm text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#9BD4D7]/70 transition-colors"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setShowNote(false);
+                              setAppt({ ...appt, notes: "" });
+                            }}
+                            aria-label="Remove note"
+                            className="absolute right-1 min-w-[36px] min-h-[36px] flex items-center justify-center text-zinc-400 hover:text-white cursor-pointer"
+                          >
+                            <X className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
+
+                      {(!showEmail || !showNote) && (
+                        <div className="flex flex-wrap items-center gap-2">
+                          {!showEmail && (
+                            <button
+                              type="button"
+                              onClick={() => setShowEmail(true)}
+                              className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] hover:border-[#9BD4D7]/50 hover:text-white text-xs text-zinc-400 transition-colors cursor-pointer"
+                            >
+                              <Plus className="w-3.5 h-3.5 text-[#9BD4D7]" />
+                              <span>Add email</span>
+                            </button>
+                          )}
+                          {!showNote && (
+                            <button
+                              type="button"
+                              onClick={() => setShowNote(true)}
+                              className="inline-flex items-center gap-1.5 min-h-[38px] px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03] hover:border-[#9BD4D7]/50 hover:text-white text-xs text-zinc-400 transition-colors cursor-pointer"
+                            >
+                              <Plus className="w-3.5 h-3.5 text-[#9BD4D7]" />
+                              <span>Add note</span>
+                            </button>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     {sendError && (
