@@ -3,7 +3,6 @@
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 interface LetterData {
   mesh: THREE.Mesh;
@@ -44,35 +43,33 @@ export function HeroLettersScene() {
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
+    renderer.toneMappingExposure = 1.15;
     container.appendChild(renderer.domElement);
 
-    // Studio environment map so metallic tubular letters catch subtle reflections without washing out
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envRenderTarget = pmremGenerator.fromScene(roomEnv, 0.04);
-    scene.environment = envRenderTarget.texture;
-    scene.environmentIntensity = 0.42;
-    roomEnv.dispose();
-    pmremGenerator.dispose();
-
-    // --- Material: Anodized Obsidian Chrome with Subtle Cyan Iridescence ---
+    // --- Material: Pure Black Obsidian with Crisp White Fresnel Edge Glow ---
     const baseMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x22262c,
-      metalness: 0.92,
-      roughness: 0.16,
+      color: 0x09090b,
+      metalness: 0.85,
+      roughness: 0.22,
       clearcoat: 1.0,
       clearcoatRoughness: 0.08,
-      reflectivity: 0.95,
-      specularIntensity: 1.35,
-      envMapIntensity: 0.5,
-      iridescence: 0.35,
-      iridescenceIOR: 1.3,
-      sheen: 0.35,
-      sheenColor: new THREE.Color(0x9bd4d7),
-      emissive: new THREE.Color(0x9bd4d7),
+      reflectivity: 0.9,
+      specularIntensity: 1.4,
+      emissive: new THREE.Color(0xffffff),
       emissiveIntensity: 0,
     });
+
+    baseMaterial.onBeforeCompile = (shader) => {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <dithering_fragment>",
+        `
+          float fresnelRim = pow(1.0 - clamp(abs(dot(normalize(vNormal), normalize(vViewPosition))), 0.0, 1.0), 2.6);
+          gl_FragColor.rgb += vec3(1.0) * fresnelRim * 0.72;
+          #include <dithering_fragment>
+        `
+      );
+    };
+    baseMaterial.customProgramCacheKey = () => "black-white-fresnel-rim";
 
     // --- Geometry Generation for Letters: A, R, U, N ---
     const RADIUS = 0.22;
@@ -244,6 +241,8 @@ export function HeroLettersScene() {
 
     letterConfigs.forEach((cfg) => {
       const mat = baseMaterial.clone();
+      mat.onBeforeCompile = baseMaterial.onBeforeCompile;
+      mat.customProgramCacheKey = baseMaterial.customProgramCacheKey;
       letterMaterials.push(mat);
 
       const mesh = new THREE.Mesh(cfg.geom, mat);
@@ -269,28 +268,23 @@ export function HeroLettersScene() {
       });
     });
 
-    // --- Architectural Studio Lighting (Warm Tungsten Key + Signature Cyan Rim) ---
-    // Key Light: Warm architectural highlight from top left
-    const keyLight = new THREE.DirectionalLight(0xf3eadc, 2.6);
+    // --- Architectural Studio Lighting (Pure White Edge & Specular Highlights) ---
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
     keyLight.position.set(-10, 14, 10);
     scene.add(keyLight);
 
-    // Rim/Cyan Accent Light: Signature #9BD4D7 studio hue from bottom right
-    const fillLight = new THREE.DirectionalLight(0x9bd4d7, 3.2);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 2.0);
     fillLight.position.set(12, -8, 8);
     scene.add(fillLight);
 
-    // Backlight: Cool silhouette carve
-    const backLight = new THREE.DirectionalLight(0xc8e4e6, 2.4);
+    const backLight = new THREE.DirectionalLight(0xffffff, 3.0);
     backLight.position.set(0, 4, -12);
     scene.add(backLight);
 
-    // Subtle front ambient fill
-    const ambientLight = new THREE.AmbientLight(0x16191f, 1.2);
+    const ambientLight = new THREE.AmbientLight(0x0d0d10, 1.0);
     scene.add(ambientLight);
 
-    // Point Light for immediate specular glint on letters
-    const pointLight = new THREE.PointLight(0xffffff, 1.2, 20);
+    const pointLight = new THREE.PointLight(0xffffff, 1.4, 20);
     pointLight.position.set(0, 0, 7);
     scene.add(pointLight);
 
@@ -568,7 +562,6 @@ export function HeroLettersScene() {
       });
       letterMaterials.forEach((mat) => mat.dispose());
       baseMaterial.dispose();
-      envRenderTarget.dispose();
       renderer.dispose();
 
       if (renderer.domElement && container.contains(renderer.domElement)) {
