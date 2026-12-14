@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 interface LetterData {
   mesh: THREE.Mesh;
@@ -43,18 +44,28 @@ export function HeroLettersScene() {
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.35;
     container.appendChild(renderer.domElement);
 
-    // --- Material: Polished Liquid Obsidian Chrome ---
+    // Studio environment map so metallic tubular letters catch soft reflections across every curve
+    const pmremGenerator = new THREE.PMREMGenerator(renderer);
+    const roomEnv = new RoomEnvironment();
+    const envRenderTarget = pmremGenerator.fromScene(roomEnv, 0.04);
+    scene.environment = envRenderTarget.texture;
+    scene.environmentIntensity = 0.75;
+    roomEnv.dispose();
+    pmremGenerator.dispose();
+
+    // --- Material: Brushed Titanium / Liquid Chrome ---
     const chromeMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x1f1f22,
-      metalness: 0.98,
-      roughness: 0.11,
+      color: 0x6e7681,
+      metalness: 0.88,
+      roughness: 0.18,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.08,
+      clearcoatRoughness: 0.1,
       reflectivity: 0.95,
       specularIntensity: 1.5,
+      envMapIntensity: 1.15,
     });
 
     // --- Geometry Generation for Letters: A, R, U, N ---
@@ -507,6 +518,7 @@ export function HeroLettersScene() {
         mesh.geometry.dispose();
       });
       chromeMaterial.dispose();
+      envRenderTarget.dispose();
       renderer.dispose();
 
       if (renderer.domElement && container.contains(renderer.domElement)) {
