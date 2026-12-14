@@ -26,13 +26,14 @@ export function HeroLettersScene() {
     // --- Scene, Camera, Renderer ---
     const scene = new THREE.Scene();
 
+    const initialAspect = container.clientWidth / Math.max(container.clientHeight, 1);
     const camera = new THREE.PerspectiveCamera(
       45,
-      container.clientWidth / container.clientHeight,
+      initialAspect,
       0.1,
       100
     );
-    camera.position.set(0, 0, 8.5);
+    camera.position.set(0, 0, initialAspect < 1 ? Math.min(15, 8.5 / Math.max(initialAspect, 0.55)) : 8.5);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -393,6 +394,7 @@ export function HeroLettersScene() {
 
     const handleTouchMove = (e: TouchEvent) => {
       if (isDragging && draggedLetter && e.touches.length === 1) {
+        e.preventDefault();
         const ndc = getNDCMouse(e.touches[0]);
         mouse.set(ndc.x, ndc.y);
         raycaster.setFromCamera(mouse, camera);
@@ -415,15 +417,17 @@ export function HeroLettersScene() {
     };
 
     container.addEventListener("touchstart", handleTouchStart, { passive: true });
-    window.addEventListener("touchmove", handleTouchMove, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: false });
     window.addEventListener("touchend", handleTouchEnd);
 
     // --- Resize Handler ---
     const handleResize = () => {
       if (!container) return;
       const width = container.clientWidth;
-      const height = container.clientHeight;
-      camera.aspect = width / height;
+      const height = Math.max(container.clientHeight, 1);
+      const aspect = width / height;
+      camera.aspect = aspect;
+      camera.position.z = aspect < 1 ? Math.min(15, 8.5 / Math.max(aspect, 0.55)) : 8.5;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));

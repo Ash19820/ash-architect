@@ -11,11 +11,11 @@ export function ProjectSection() {
   return (
     <section
       id="projects"
-      className="relative w-full py-28 md:py-40 bg-[#060606] border-t border-white/[0.06]"
+      className="relative w-full py-16 sm:py-24 md:py-40 bg-[#060606] border-t border-white/[0.06]"
     >
-      <div className="max-w-[1720px] mx-auto px-6 md:px-12">
+      <div className="max-w-[1720px] mx-auto px-5 sm:px-6 md:px-12">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-24 pb-6 border-b border-white/[0.08] gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 md:mb-24 pb-5 sm:pb-6 border-b border-white/[0.08] gap-4 sm:gap-6">
           <div>
             <span className="text-[12px] md:text-[13px] font-editorial-mono tracking-[0.25em] text-[#9BD4D7] uppercase block mb-3">
               ( SELECTED WORKS )
@@ -30,7 +30,7 @@ export function ProjectSection() {
         </div>
 
         {/* Editorial Project Showcase - Edge-to-Edge Architectural Flow */}
-        <div className="flex flex-col gap-24 md:gap-36">
+        <div className="flex flex-col gap-14 sm:gap-20 md:gap-36">
           {projects.map((project, index) => {
             const isEven = index % 2 === 0;
             return (

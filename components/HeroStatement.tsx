@@ -48,7 +48,7 @@ export function HeroStatement() {
   return (
     <div className="flex flex-col items-center justify-center text-center select-none z-10 px-4 sm:px-8 md:px-12 w-full max-w-5xl pointer-events-none">
       {/* Small top editorial eyebrow */}
-      <div className="mb-4 inline-flex items-center gap-2.5 sm:gap-3">
+      <div className="mb-3 sm:mb-4 hidden sm:inline-flex items-center gap-2.5 sm:gap-3">
         <span className="h-[1px] w-4 sm:w-6 bg-white/20" />
         <span className="text-[9px] sm:text-[11px] md:text-[12px] font-editorial-mono tracking-[0.28em] uppercase text-white/50">
           STUDIO PRACTICE & ARCHITECTURAL DISCOURSE
@@ -57,7 +57,7 @@ export function HeroStatement() {
       </div>
 
       {/* Main Massive Editorial Headline */}
-      <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-[82px] font-light tracking-[-0.04em] uppercase leading-[1.08] text-white">
+      <h1 className="text-[2rem] sm:text-5xl md:text-6xl lg:text-[82px] font-light tracking-[-0.04em] uppercase leading-[1.08] text-white">
         MORE THAN SPACE
         <br />
         <span className="font-extralight text-white/90">— IT’S </span>
@@ -76,7 +76,7 @@ export function HeroStatement() {
       </h1>
 
       {/* Supporting Editorial Monospace Note */}
-      <p className="mt-6 sm:mt-8 max-w-lg md:max-w-xl text-[11px] sm:text-xs md:text-sm font-editorial-mono tracking-[0.14em] text-white/50 uppercase leading-relaxed font-light">
+      <p className="mt-4 sm:mt-8 max-w-xs sm:max-w-lg md:max-w-xl text-[11px] sm:text-xs md:text-sm font-editorial-mono tracking-[0.12em] sm:tracking-[0.14em] text-white/55 uppercase leading-relaxed font-light">
         We do not build hollow volumes. We calibrate light, materiality, and human emotion into living spaces.
       </p>
     </div>

@@ -9,11 +9,11 @@ export function StudioSection() {
   return (
     <section
       id="studio"
-      className="relative w-full py-28 md:py-40 bg-[#060606] border-t border-white/[0.06] overflow-hidden"
+      className="relative w-full py-16 sm:py-24 md:py-40 bg-[#060606] border-t border-white/[0.06] overflow-hidden"
     >
-      <div className="max-w-[1720px] mx-auto px-6 md:px-12">
+      <div className="max-w-[1720px] mx-auto px-5 sm:px-6 md:px-12">
         {/* Section Label */}
-        <div className="flex items-center justify-between mb-16 md:mb-24 pb-6 border-b border-white/[0.08]">
+        <div className="flex items-center justify-between mb-10 sm:mb-16 md:mb-24 pb-5 sm:pb-6 border-b border-white/[0.08]">
           <div className="flex items-center gap-3">
             <span className="text-[12px] md:text-[13px] font-editorial-mono tracking-[0.25em] text-[#9BD4D7] uppercase">
               ( THE STUDIO )

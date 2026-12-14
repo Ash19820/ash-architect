@@ -11,10 +11,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative w-full bg-[#040404] border-t border-white/[0.08] text-white pt-20 md:pt-28 pb-14">
-      <div className="max-w-[1720px] mx-auto px-6 md:px-12">
+    <footer className="relative w-full bg-[#040404] border-t border-white/[0.08] text-white pt-14 sm:pt-20 md:pt-28 pb-24 sm:pb-14">
+      <div className="max-w-[1720px] mx-auto px-5 sm:px-6 md:px-12">
         {/* 4 Editorial Columns */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 pb-20 border-b border-white/[0.08]">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-12 lg:gap-16 pb-12 sm:pb-20 border-b border-white/[0.08]">
           {/* Column 1: Address */}
           <div className="flex flex-col gap-4">
             <h4 className="text-[11px] font-editorial-mono tracking-[0.25em] text-[#9BD4D7] uppercase">

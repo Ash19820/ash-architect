@@ -9,8 +9,8 @@ interface CtaSectionProps {
 
 export function CtaSection({ onOpenContact }: CtaSectionProps) {
   return (
-    <section className="relative w-full py-32 md:py-48 bg-[#060606] border-t border-white/[0.06] overflow-hidden">
-      <div className="max-w-[1500px] mx-auto px-6 md:px-12 text-center flex flex-col items-center">
+    <section className="relative w-full py-20 sm:py-32 md:py-48 bg-[#060606] border-t border-white/[0.06] overflow-hidden">
+      <div className="max-w-[1500px] mx-auto px-5 sm:px-6 md:px-12 text-center flex flex-col items-center">
         {/* Monospace Indicator */}
         <span className="text-[11px] md:text-[12px] font-editorial-mono tracking-[0.3em] text-[#9BD4D7] uppercase mb-8">
           ( COMMISSION & COLLABORATION )

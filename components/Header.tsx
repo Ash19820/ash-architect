@@ -29,11 +29,11 @@ export function Header({ onOpenMenu, onOpenContact }: HeaderProps) {
     <header
       className={`fixed top-0 left-0 w-full z-40 transition-all duration-500 ${
         scrolled
-          ? "py-4 bg-[#060606]/80 backdrop-blur-md border-b border-white/[0.06]"
-          : "py-6 md:py-8 bg-transparent"
+          ? "py-3.5 sm:py-4 bg-[#060606]/85 backdrop-blur-md border-b border-white/[0.06]"
+          : "py-4 sm:py-6 md:py-8 bg-transparent"
       }`}
     >
-      <div className="max-w-[1720px] mx-auto px-6 md:px-12 flex items-center justify-between">
+      <div className="max-w-[1720px] mx-auto px-5 sm:px-6 md:px-12 flex items-center justify-between">
         {/* Brand / Logo */}
         <Link
           href="/"

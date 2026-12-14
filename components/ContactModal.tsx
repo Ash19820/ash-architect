@@ -46,7 +46,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
       aria-modal="true"
       className="fixed inset-0 z-50 bg-[#060606]/90 backdrop-blur-xl flex items-center justify-center p-4 sm:p-6"
     >
-      <div className="relative w-full max-w-2xl bg-[#0c0c0e] border border-white/[0.12] p-8 md:p-12 shadow-2xl">
+      <div className="relative w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#0c0c0e] border border-white/[0.12] p-6 sm:p-8 md:p-12 shadow-2xl">
         {/* Close Button */}
         <button
           onClick={onClose}
@@ -93,7 +93,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   placeholder="e.g. Elena Rostova"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-white/[0.03] border border-white/[0.1] px-4 py-3 text-xs md:text-sm font-editorial-mono text-white placeholder-white/20 focus:outline-none focus:border-[#9BD4D7] transition-colors"
+                  className="w-full bg-white/[0.03] border border-white/[0.1] px-4 py-3 text-base sm:text-xs md:text-sm font-editorial-mono text-white placeholder-white/20 focus:outline-none focus:border-[#9BD4D7] transition-colors"
                 />
               </div>
 
@@ -107,7 +107,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   placeholder="name@domain.com"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-white/[0.03] border border-white/[0.1] px-4 py-3 text-xs md:text-sm font-editorial-mono text-white placeholder-white/20 focus:outline-none focus:border-[#9BD4D7] transition-colors"
+                  className="w-full bg-white/[0.03] border border-white/[0.1] px-4 py-3 text-base sm:text-xs md:text-sm font-editorial-mono text-white placeholder-white/20 focus:outline-none focus:border-[#9BD4D7] transition-colors"
                 />
               </div>
 
@@ -118,7 +118,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 <select
                   value={formData.type}
                   onChange={(e) => setFormData({ ...formData, type: e.target.value })}
-                  className="w-full bg-[#0c0c0e] border border-white/[0.1] px-4 py-3 text-xs md:text-sm font-editorial-mono text-white focus:outline-none focus:border-[#9BD4D7] transition-colors"
+                  className="w-full bg-[#0c0c0e] border border-white/[0.1] px-4 py-3 text-base sm:text-xs md:text-sm font-editorial-mono text-white focus:outline-none focus:border-[#9BD4D7] transition-colors"
                 >
                   <option value="Architecture & Masterplanning">Architecture & Masterplanning</option>
                   <option value="Corporate Workplace Design">Corporate Workplace Design</option>
@@ -138,7 +138,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                   placeholder="Outline site location, intended timeline, and programmatic ambition..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-white/[0.03] border border-white/[0.1] px-4 py-3 text-xs md:text-sm font-editorial-mono text-white placeholder-white/20 focus:outline-none focus:border-[#9BD4D7] transition-colors resize-none"
+                  className="w-full bg-white/[0.03] border border-white/[0.1] px-4 py-3 text-base sm:text-xs md:text-sm font-editorial-mono text-white placeholder-white/20 focus:outline-none focus:border-[#9BD4D7] transition-colors resize-none"
                 />
               </div>
 

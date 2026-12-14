@@ -16,6 +16,7 @@ import { MenuOverlay } from "@/components/MenuOverlay";
 import { ContactModal } from "@/components/ContactModal";
 import { CustomCursor } from "@/components/CustomCursor";
 import { IntroPreloader } from "@/components/IntroPreloader";
+import { FloatingConcierge } from "@/components/FloatingConcierge";
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -77,6 +78,9 @@ export default function Home() {
         isOpen={contactOpen}
         onClose={() => setContactOpen(false)}
       />
+
+      {/* Floating Book a Slot & WhatsApp Concierge */}
+      <FloatingConcierge onOpenContact={() => setContactOpen(true)} />
     </main>
   );
 }

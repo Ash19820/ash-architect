@@ -6,7 +6,7 @@ import { HeroStatement } from "./HeroStatement";
 
 export function Hero() {
   return (
-    <section className="relative w-full h-screen min-h-[700px] flex items-center justify-center overflow-hidden bg-[#060606]">
+    <section className="relative w-full h-[100svh] min-h-[580px] flex items-center justify-center overflow-hidden bg-[#060606]">
       {/* Three.js 3D Sculptural Letters Scene (A, R, U, N) */}
       <HeroLettersScene />
 
@@ -18,8 +18,8 @@ export function Hero() {
         <HeroStatement />
       </div>
 
-      {/* Bottom Center Scroll Down Chevron Indicator */}
-      <div className="absolute bottom-9 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2.5 pointer-events-auto">
+      {/* Bottom Scroll Down Chevron Indicator (Bottom-left on mobile, centered on desktop) */}
+      <div className="absolute bottom-6 left-5 sm:left-1/2 sm:-translate-x-1/2 sm:bottom-9 z-10 flex flex-col items-center gap-2 pointer-events-auto">
         <a
           href="#studio"
           aria-label="Scroll to Studio section"
@@ -45,8 +45,8 @@ export function Hero() {
         <span className="text-white/80">IND</span>
       </div>
 
-      {/* Bottom Right Prominent Outlined Social Buttons */}
-      <div className="absolute bottom-8 right-6 md:right-16 z-10 hidden sm:flex items-center gap-3">
+      {/* Bottom Right Prominent Outlined Social Buttons (Desktop/Tablet) */}
+      <div className="absolute bottom-8 right-6 sm:right-[235px] md:right-[245px] z-10 hidden sm:flex items-center gap-3">
         {/* Instagram Button */}
         <a
           href="https://instagram.com"
