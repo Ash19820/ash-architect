@@ -569,8 +569,9 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                     {/* Preferred Day (4 upcoming days + Custom date option on 1 clean row) */}
                     {availableDays.length > 0 && (
                       <div className="space-y-1">
-                        <span className="text-[11px] font-medium text-zinc-400 block">
-                          Date
+                        <span className="text-[11px] font-medium text-zinc-400 flex items-center gap-1">
+                          <Calendar className="w-3 h-3 text-[#9BD4D7]" />
+                          <span>Date</span>
                         </span>
                         <div className="grid grid-cols-5 gap-1">
                           {availableDays.map((day) => {
