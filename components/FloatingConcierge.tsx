@@ -19,19 +19,12 @@ const SUBMIT_COOLDOWN_MS = 10_000;
 
 const CONCIERGE_CONFIG = {
   brandName: "Book Consultation",
-  subtitle: "ARUN Architects · Studio Slot",
+  subtitle: "ARUN Architects",
   launcherLabel: "Book Slot",
   whatsappGreeting: "Hi ARUN Architects! I'd like to schedule a consultation.",
   includeSaturday: true,
   includeSunday: false,
   daysToShow: 5,
-  topics: [
-    "Architecture",
-    "Interior Design",
-    "Workplace",
-    "Masterplanning",
-    "Bespoke Furniture",
-  ],
   timeSlots: [
     { label: "10:00 AM", hour24: 10, minute: 0 },
     { label: "12:30 PM", hour24: 12, minute: 30 },
@@ -214,13 +207,12 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
   const [timezone, setTimezone] = useState("IST");
 
   const [appt, setAppt] = useState({
-    topic: CONCIERGE_CONFIG.topics[0],
+    topic: "Studio Consultation",
     date: "",
     time: CONCIERGE_CONFIG.timeSlots[0].label,
     name: "",
     phone: "",
     email: "",
-    notes: "",
   });
 
   const [isSending, setIsSending] = useState(false);
@@ -298,13 +290,11 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
   const formatAppointmentSummary = () =>
     [
       "ARUN Architects — Consultation Request",
-      `Scope: ${appt.topic}`,
       `Preferred Date: ${appt.date || "Flexible"}`,
       `Time Slot: ${appt.time} (${timezone})`,
       `Name: ${appt.name.trim()}`,
       appt.phone.trim() ? `Mobile / WhatsApp: ${appt.phone.trim()}` : null,
       appt.email.trim() ? `Email: ${appt.email.trim()}` : null,
-      appt.notes.trim() ? `Project Location / Notes: ${appt.notes.trim()}` : null,
     ]
       .filter(Boolean)
       .join("\n");
@@ -450,7 +440,7 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
           )}
         </AnimatePresence>
 
-        {/* Booking Overlay: Full-width bottom sheet on mobile, 440px card on desktop */}
+        {/* Booking Overlay: Full-width bottom sheet on mobile, 400px card on desktop */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -462,26 +452,19 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 14, scale: 0.98 }}
               transition={{ duration: 0.24, ease: [0.19, 1, 0.22, 1] }}
-              className="pointer-events-auto fixed inset-x-3 bottom-3 z-[96] sm:static sm:w-[440px] max-h-[88dvh] sm:max-h-[calc(100dvh-6.5rem)] rounded-2xl sm:rounded-xl border border-white/15 bg-[#08080a]/98 backdrop-blur-2xl text-white shadow-[0_24px_80px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col"
+              className="pointer-events-auto fixed inset-x-3 bottom-3 z-[96] sm:static sm:w-[400px] max-h-[85dvh] sm:max-h-[calc(100dvh-6.5rem)] rounded-2xl border border-white/15 bg-[#08080a]/98 backdrop-blur-2xl text-white shadow-[0_24px_80px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col"
             >
               {/* Header */}
-              <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#060606]/95 shrink-0">
-                <div className="flex items-center gap-2.5">
-                  <span className="font-editorial-mono text-xs tracking-[0.28em] text-white flex items-center gap-1">
+              <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 border-b border-white/10 bg-[#060606]/95 shrink-0">
+                <div className="flex items-center gap-3">
+                  <span className="font-editorial-mono text-xs tracking-[0.25em] text-white flex items-center gap-1">
                     <span>ΛRUN</span>
                     <span className="w-1.5 h-1.5 rounded-full bg-[#9BD4D7] inline-block" />
                   </span>
-                  <div className="border-l border-white/15 pl-2.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold tracking-wide text-white">
-                        {CONCIERGE_CONFIG.brandName}
-                      </span>
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#9BD4D7]" aria-hidden="true" />
-                    </div>
-                    <p className="text-[10px] font-editorial-mono uppercase tracking-[0.16em] text-zinc-400">
-                      {CONCIERGE_CONFIG.subtitle}
-                    </p>
-                  </div>
+                  <span className="h-4 w-[1px] bg-white/15" aria-hidden="true" />
+                  <span className="text-sm font-semibold tracking-tight text-white">
+                    {CONCIERGE_CONFIG.brandName}
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-1">
@@ -491,9 +474,9 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                       onClick={resetBooking}
                       title="Reset form"
                       aria-label="Reset booking form"
-                      className="min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors flex items-center justify-center cursor-pointer"
+                      className="min-w-[44px] min-h-[44px] rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors flex items-center justify-center cursor-pointer"
                     >
-                      <RotateCcw className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                      <RotateCcw className="w-4 h-4" />
                     </button>
                   )}
                   <button
@@ -501,16 +484,16 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                     onClick={() => setIsOpen(false)}
                     title="Close"
                     aria-label="Close booking panel"
-                    className="min-w-[40px] min-h-[40px] sm:min-w-0 sm:min-h-0 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors flex items-center justify-center cursor-pointer"
+                    className="min-w-[44px] min-h-[44px] -mr-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors flex items-center justify-center cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
                 </div>
               </div>
 
-              {/* Direct View Switcher (Default opens straight to Book Slot) */}
+              {/* Direct View Switcher */}
               {view !== "booked" && (
-                <div className="grid grid-cols-3 gap-1 p-1.5 bg-[#060606] border-b border-white/10 shrink-0">
+                <div className="grid grid-cols-3 gap-1.5 p-2 bg-[#060606] border-b border-white/10 shrink-0">
                   {[
                     { id: "book" as const, label: "Book Slot" },
                     { id: "faqs" as const, label: "FAQs" },
@@ -525,7 +508,7 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                           setSendError(null);
                           setView(tab.id);
                         }}
-                        className={`min-h-[34px] rounded-md text-xs sm:text-[11px] font-medium transition-colors cursor-pointer ${
+                        className={`min-h-[40px] rounded-lg text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
                           active
                             ? "bg-[#9BD4D7] text-black font-semibold"
                             : "text-zinc-400 hover:text-white hover:bg-white/5"
@@ -541,42 +524,16 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
               {/* Scrollable Body */}
               <div
                 ref={scrollRef}
-                className="flex-1 overflow-y-auto p-3.5 space-y-3 overscroll-contain"
+                className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 overscroll-contain"
               >
                 {/* Direct Appointment Booking Form */}
                 {view === "book" && (
-                  <form onSubmit={handleConfirmAppointment} className="space-y-3">
-                    {/* Consultation Scope */}
-                    <div className="space-y-1.5">
-                      <span className="text-xs sm:text-[11px] font-medium text-zinc-300 block">
-                        Project Scope
-                      </span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {CONCIERGE_CONFIG.topics.map((topic) => {
-                          const active = appt.topic === topic;
-                          return (
-                            <button
-                              key={topic}
-                              type="button"
-                              onClick={() => setAppt({ ...appt, topic })}
-                              className={`rounded-md px-2.5 py-1 text-[11px] border transition-colors cursor-pointer ${
-                                active
-                                  ? "border-[#9BD4D7] bg-[#9BD4D7]/15 text-[#9BD4D7] font-medium"
-                                  : "border-white/10 text-zinc-400 hover:text-white hover:border-white/25"
-                              }`}
-                            >
-                              {topic}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Preferred Day (5 upcoming days including Saturdays on 1 compact row) */}
+                  <form onSubmit={handleConfirmAppointment} className="space-y-4">
+                    {/* Preferred Day (5 upcoming days on 1 clean row) */}
                     {availableDays.length > 0 && (
-                      <div className="space-y-1.5">
-                        <span className="text-xs sm:text-[11px] font-medium text-zinc-300 block">
-                          Preferred Date
+                      <div className="space-y-2">
+                        <span className="text-xs font-medium text-zinc-300 block">
+                          Select Date
                         </span>
                         <div className="grid grid-cols-5 gap-1.5">
                           {availableDays.map((day) => {
@@ -586,16 +543,16 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                                 key={day.label}
                                 type="button"
                                 onClick={() => setAppt({ ...appt, date: day.label })}
-                                className={`min-h-[46px] sm:min-h-[42px] rounded-md px-1 py-1.5 border flex flex-col items-center justify-center leading-tight transition-colors cursor-pointer ${
+                                className={`min-h-[50px] rounded-lg px-1 py-1.5 border flex flex-col items-center justify-center leading-tight transition-colors cursor-pointer ${
                                   active
                                     ? "border-[#9BD4D7] bg-[#9BD4D7]/15 text-white font-medium"
-                                    : "border-white/10 text-zinc-400 hover:text-white"
+                                    : "border-white/10 text-zinc-400 hover:text-white hover:border-white/25"
                                 }`}
                               >
-                                <span className="text-[10px] font-editorial-mono uppercase tracking-wider opacity-75">
+                                <span className="text-[11px] font-editorial-mono uppercase tracking-wider opacity-75">
                                   {day.weekday}
                                 </span>
-                                <span className="text-xs sm:text-[11px] mt-0.5 whitespace-nowrap">
+                                <span className="text-xs font-medium mt-0.5 whitespace-nowrap">
                                   {day.shortDate}
                                 </span>
                               </button>
@@ -606,12 +563,12 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                     )}
 
                     {/* Preferred Time */}
-                    <div className="space-y-1.5">
-                      <span className="text-xs sm:text-[11px] font-medium text-zinc-300 flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 sm:w-3 sm:h-3 text-[#9BD4D7]" />
-                        <span>Time ({timezone})</span>
+                    <div className="space-y-2">
+                      <span className="text-xs font-medium text-zinc-300 flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-[#9BD4D7]" />
+                        <span>Select Time ({timezone})</span>
                       </span>
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {CONCIERGE_CONFIG.timeSlots.map((slot) => {
                           const active = appt.time === slot.label;
                           return (
@@ -619,10 +576,10 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                               key={slot.label}
                               type="button"
                               onClick={() => setAppt({ ...appt, time: slot.label })}
-                              className={`min-h-[40px] sm:min-h-[34px] rounded-md px-2 py-1.5 text-xs sm:text-[11px] border whitespace-nowrap transition-colors cursor-pointer ${
+                              className={`min-h-[44px] rounded-lg px-2 py-2 text-xs sm:text-[13px] border whitespace-nowrap transition-colors cursor-pointer ${
                                 active
                                   ? "border-[#9BD4D7] bg-[#9BD4D7]/15 text-white font-medium"
-                                  : "border-white/10 text-zinc-400 hover:text-white"
+                                  : "border-white/10 text-zinc-400 hover:text-white hover:border-white/25"
                               }`}
                             >
                               {slot.label}
@@ -632,27 +589,22 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                       </div>
                     </div>
 
-                    {/* Contact Info (text-base on mobile prevents iOS Safari auto-zoom) */}
-                    <div className="space-y-2 pt-2.5 border-t border-white/10">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs sm:text-[11px] font-medium text-zinc-200">
-                          Your Details
-                        </span>
-                        <span className="text-[10px] font-editorial-mono uppercase tracking-wider text-zinc-400">
-                          Name &amp; Mobile required
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {/* Minimal 3-Field Contact Details (16px on mobile prevents iOS Safari auto-zoom) */}
+                    <div className="space-y-2.5 pt-3 border-t border-white/10">
+                      <span className="text-xs font-medium text-zinc-300 block">
+                        Your Details
+                      </span>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <input
                           type="text"
                           autoComplete="name"
                           placeholder="Your Name *"
                           value={appt.name}
                           onChange={(e) => setAppt({ ...appt, name: e.target.value })}
-                          className={`w-full rounded-lg px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white placeholder:text-zinc-300/80 focus:outline-none transition-colors ${
+                          className={`w-full min-h-[44px] rounded-lg px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-colors ${
                             appt.name.trim().length >= 2
                               ? "bg-[#9BD4D7]/[0.08] border border-[#9BD4D7]/65 focus:border-[#9BD4D7]"
-                              : "bg-white/[0.06] border border-white/35 hover:border-white/60 focus:border-[#9BD4D7] focus:ring-1 focus:ring-[#9BD4D7]/30"
+                              : "bg-white/[0.06] border border-white/25 hover:border-white/50 focus:border-[#9BD4D7] focus:ring-1 focus:ring-[#9BD4D7]/30"
                           }`}
                         />
                         <input
@@ -662,48 +614,39 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                           placeholder="Mobile / WhatsApp *"
                           value={appt.phone}
                           onChange={(e) => setAppt({ ...appt, phone: e.target.value })}
-                          className={`w-full rounded-lg px-3 py-2.5 sm:py-2 text-base sm:text-xs text-white placeholder:text-zinc-300/80 focus:outline-none transition-colors ${
+                          className={`w-full min-h-[44px] rounded-lg px-3.5 py-2.5 text-base sm:text-sm text-white placeholder:text-zinc-400 focus:outline-none transition-colors ${
                             getPhoneDigits(appt.phone).length >= 10
                               ? "bg-[#9BD4D7]/[0.08] border border-[#9BD4D7]/65 focus:border-[#9BD4D7]"
-                              : "bg-white/[0.06] border border-white/35 hover:border-white/60 focus:border-[#9BD4D7] focus:ring-1 focus:ring-[#9BD4D7]/30"
+                              : "bg-white/[0.06] border border-white/25 hover:border-white/50 focus:border-[#9BD4D7] focus:ring-1 focus:ring-[#9BD4D7]/30"
                           }`}
                         />
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <input
-                          type="email"
-                          inputMode="email"
-                          autoComplete="email"
-                          placeholder="Email (Optional)"
-                          value={appt.email}
-                          onChange={(e) => setAppt({ ...appt, email: e.target.value })}
-                          className="w-full rounded-lg bg-[#060606]/80 border border-white/10 px-3 py-2.5 sm:py-2 text-base sm:text-xs text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#9BD4D7]/60 transition-colors"
-                        />
-                        <input
-                          type="text"
-                          placeholder="City / Site Note (Optional)"
-                          value={appt.notes}
-                          onChange={(e) => setAppt({ ...appt, notes: e.target.value })}
-                          className="w-full rounded-lg bg-[#060606]/80 border border-white/10 px-3 py-2.5 sm:py-2 text-base sm:text-xs text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#9BD4D7]/60 transition-colors"
-                        />
-                      </div>
+                      <input
+                        type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        placeholder="Email (Optional)"
+                        value={appt.email}
+                        onChange={(e) => setAppt({ ...appt, email: e.target.value })}
+                        className="w-full min-h-[44px] rounded-lg bg-[#060606]/80 border border-white/15 px-3.5 py-2.5 text-base sm:text-sm text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-[#9BD4D7]/60 transition-colors"
+                      />
                     </div>
 
                     {sendError && (
                       <div
                         role="alert"
-                        className="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs sm:text-[11px] text-red-200 flex items-start gap-2"
+                        className="rounded-lg border border-red-500/40 bg-red-500/10 px-3.5 py-2.5 text-xs sm:text-[13px] text-red-200 flex items-start gap-2"
                       >
-                        <AlertCircle className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-red-400 shrink-0 mt-0.5" />
+                        <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
                         <span>{sendError}</span>
                       </div>
                     )}
 
-                    {/* Single friction-free confirm CTA */}
+                    {/* Primary 48px CTA */}
                     <button
                       type="submit"
                       disabled={isSending}
-                      className="w-full min-h-[44px] rounded-lg px-4 py-2.5 bg-[#9BD4D7] hover:bg-[#b2e0e2] disabled:opacity-60 text-black font-semibold text-sm sm:text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                      className="w-full min-h-[48px] rounded-lg px-4 py-3 bg-[#9BD4D7] hover:bg-[#b2e0e2] disabled:opacity-60 text-black font-semibold text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
                     >
                       {isSending ? (
                         <>
@@ -712,7 +655,7 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                         </>
                       ) : (
                         <>
-                          <Calendar className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                          <Calendar className="w-4 h-4" />
                           <span>Confirm Consultation</span>
                         </>
                       )}
@@ -733,12 +676,12 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                           <button
                             type="button"
                             onClick={() => setActiveFaqIndex(expanded ? null : idx)}
-                            className="w-full min-h-[44px] px-3.5 py-2.5 text-left text-sm sm:text-xs font-medium text-white hover:bg-white/[0.04] transition-colors cursor-pointer"
+                            className="w-full min-h-[48px] px-4 py-3 text-left text-sm font-medium text-white hover:bg-white/[0.04] transition-colors cursor-pointer"
                           >
                             {faq.q}
                           </button>
                           {expanded && (
-                            <p className="px-3.5 pb-3 text-xs sm:text-[11px] leading-relaxed text-zinc-400 border-t border-white/5 pt-2">
+                            <p className="px-4 pb-3.5 text-xs sm:text-[13px] leading-relaxed text-zinc-400 border-t border-white/5 pt-2.5">
                               {faq.a}
                             </p>
                           )}
@@ -748,9 +691,9 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                     <button
                       type="button"
                       onClick={() => setView("book")}
-                      className="w-full min-h-[44px] rounded-lg px-3.5 py-2.5 bg-[#9BD4D7] text-black font-semibold text-sm sm:text-xs hover:bg-[#b2e0e2] transition-colors flex items-center justify-center gap-2 cursor-pointer mt-2"
+                      className="w-full min-h-[48px] rounded-lg px-4 py-3 bg-[#9BD4D7] text-black font-semibold text-sm hover:bg-[#b2e0e2] transition-colors flex items-center justify-center gap-2 cursor-pointer mt-2"
                     >
-                      <Calendar className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+                      <Calendar className="w-4 h-4" />
                       <span>Book a Consultation</span>
                     </button>
                   </div>
@@ -758,19 +701,19 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
 
                 {/* Services Explorer */}
                 {view === "services" && (
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     {CONCIERGE_CONFIG.services.map((srv) => (
                       <a
                         key={srv.label}
                         href={srv.href}
                         onClick={() => setIsOpen(false)}
-                        className="block rounded-lg p-3 border border-white/10 bg-white/[0.03] hover:border-[#9BD4D7]/50 hover:bg-white/[0.07] transition-all"
+                        className="block rounded-lg p-3.5 border border-white/10 bg-white/[0.03] hover:border-[#9BD4D7]/50 hover:bg-white/[0.07] transition-all"
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-sm sm:text-xs font-medium text-white">{srv.label}</span>
-                          <ArrowUpRight className="w-3.5 h-3.5 text-[#9BD4D7]" />
+                          <span className="text-sm font-medium text-white">{srv.label}</span>
+                          <ArrowUpRight className="w-4 h-4 text-[#9BD4D7]" />
                         </div>
-                        <p className="text-xs sm:text-[11px] text-zinc-400 mt-1">{srv.desc}</p>
+                        <p className="text-xs sm:text-[13px] text-zinc-400 mt-1 leading-relaxed">{srv.desc}</p>
                       </a>
                     ))}
                     {onOpenContact && (
@@ -780,10 +723,10 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                           setIsOpen(false);
                           onOpenContact();
                         }}
-                        className="w-full min-h-[44px] rounded-lg px-3.5 py-2.5 border border-white/15 hover:border-[#9BD4D7] text-xs sm:text-[11px] font-editorial-mono text-zinc-200 flex items-center justify-between transition-colors cursor-pointer"
+                        className="w-full min-h-[48px] rounded-lg px-4 py-3 border border-white/15 hover:border-[#9BD4D7] text-xs sm:text-[13px] font-editorial-mono text-zinc-200 flex items-center justify-between transition-colors cursor-pointer"
                       >
                         <span>Open Full Inquiry Brief</span>
-                        <ArrowUpRight className="w-3.5 h-3.5 sm:w-3 sm:h-3 text-[#9BD4D7]" />
+                        <ArrowUpRight className="w-4 h-4 text-[#9BD4D7]" />
                       </button>
                     )}
                   </div>
