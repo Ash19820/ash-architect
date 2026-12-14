@@ -508,7 +508,7 @@ export function FloatingConcierge({ onOpenContact }: FloatingConciergeProps) {
                           setSendError(null);
                           setView(tab.id);
                         }}
-                        className={`min-h-[40px] rounded-lg text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
+                        className={`min-h-[44px] rounded-lg text-xs sm:text-[13px] font-medium transition-colors cursor-pointer ${
                           active
                             ? "bg-[#9BD4D7] text-black font-semibold"
                             : "text-zinc-400 hover:text-white hover:bg-white/5"

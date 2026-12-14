@@ -35,10 +35,10 @@ export function MenuOverlay({ isOpen, onClose, onOpenContact }: MenuOverlayProps
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 bg-[#060606]/98 backdrop-blur-2xl flex flex-col justify-between p-6 md:p-14 animate-in fade-in duration-300 select-none"
+      className="fixed inset-0 z-50 bg-[#060606]/98 backdrop-blur-2xl flex flex-col justify-between p-5 sm:p-6 md:p-14 overflow-y-auto animate-in fade-in duration-300 select-none"
     >
       {/* Top Header inside Overlay */}
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-6">
+      <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 sm:pb-6">
         <div className="flex items-center gap-3">
           <span className="font-editorial-mono text-sm tracking-[0.3em] text-white">
             ARUN ARCHITECTS
@@ -48,10 +48,10 @@ export function MenuOverlay({ isOpen, onClose, onOpenContact }: MenuOverlayProps
 
         <button
           onClick={onClose}
-          className="group flex items-center gap-2 text-white/60 hover:text-white transition-colors focus:outline-none p-2"
+          className="group flex items-center gap-2 text-white/60 hover:text-white transition-colors focus:outline-none min-w-[44px] min-h-[44px] px-2 -mr-2"
           aria-label="Close menu"
         >
-          <span className="text-[11px] font-editorial-mono tracking-[0.2em] uppercase">
+          <span className="text-xs font-editorial-mono tracking-[0.2em] uppercase">
             CLOSE
           </span>
           <X className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300" />
@@ -59,24 +59,24 @@ export function MenuOverlay({ isOpen, onClose, onOpenContact }: MenuOverlayProps
       </div>
 
       {/* Main Big Links List */}
-      <div className="max-w-4xl mx-auto w-full my-auto py-12">
-        <nav className="flex flex-col gap-6 md:gap-8">
+      <div className="max-w-4xl mx-auto w-full my-auto py-8 sm:py-12">
+        <nav className="flex flex-col gap-4 sm:gap-6 md:gap-8">
           {navLinks.map((link) => (
             <a
               key={link.num}
               href={link.href}
               onClick={onClose}
-              className="group flex items-baseline justify-between border-b border-white/[0.06] pb-4 transition-all duration-300 hover:border-[#9BD4D7]"
+              className="group flex items-center justify-between border-b border-white/[0.06] py-3 sm:pb-4 min-h-[52px] transition-all duration-300 hover:border-[#9BD4D7]"
             >
-              <div className="flex items-baseline gap-6">
+              <div className="flex items-baseline gap-4 sm:gap-6">
                 <span className="text-xs md:text-sm font-editorial-mono text-[#9BD4D7]/70">
                   {link.num}
                 </span>
-                <span className="text-2xl sm:text-4xl md:text-5xl font-light text-white uppercase tracking-tight group-hover:text-[#9BD4D7] group-hover:translate-x-2 transition-all duration-300">
+                <span className="text-xl sm:text-4xl md:text-5xl font-light text-white uppercase tracking-tight group-hover:text-[#9BD4D7] group-hover:translate-x-2 transition-all duration-300">
                   {link.label}
                 </span>
               </div>
-              <ArrowUpRight className="w-5 h-5 text-white/30 group-hover:text-[#9BD4D7] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+              <ArrowUpRight className="w-5 h-5 text-white/30 group-hover:text-[#9BD4D7] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all shrink-0" />
             </a>
           ))}
 
@@ -86,17 +86,17 @@ export function MenuOverlay({ isOpen, onClose, onOpenContact }: MenuOverlayProps
               onClose();
               onOpenContact();
             }}
-            className="group flex items-baseline justify-between border-b border-white/[0.06] pb-4 text-left transition-all duration-300 hover:border-[#9BD4D7]"
+            className="group flex items-center justify-between border-b border-white/[0.06] py-3 sm:pb-4 min-h-[52px] text-left transition-all duration-300 hover:border-[#9BD4D7]"
           >
-            <div className="flex items-baseline gap-6">
+            <div className="flex items-baseline gap-4 sm:gap-6">
               <span className="text-xs md:text-sm font-editorial-mono text-[#9BD4D7]/70">
                 05
               </span>
-              <span className="text-2xl sm:text-4xl md:text-5xl font-light text-white uppercase tracking-tight group-hover:text-[#9BD4D7] group-hover:translate-x-2 transition-all duration-300">
+              <span className="text-xl sm:text-4xl md:text-5xl font-light text-white uppercase tracking-tight group-hover:text-[#9BD4D7] group-hover:translate-x-2 transition-all duration-300">
                 INITIATE COMMISSION
               </span>
             </div>
-            <ArrowUpRight className="w-5 h-5 text-white/30 group-hover:text-[#9BD4D7] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
+            <ArrowUpRight className="w-5 h-5 text-white/30 group-hover:text-[#9BD4D7] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all shrink-0" />
           </button>
         </nav>
       </div>

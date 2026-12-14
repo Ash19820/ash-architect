@@ -3,7 +3,6 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { projects } from "@/data/projects";
-import { ArrowUpRight, Plus } from "lucide-react";
 
 export function ProjectSection() {
   const [activeProject, setActiveProject] = useState<string | null>(null);
@@ -61,11 +60,6 @@ export function ProjectSection() {
                         className="object-cover contrast-105 brightness-95 group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                       />
                       <div className="absolute inset-0 bg-black/25 group-hover:bg-transparent transition-colors duration-500" />
-
-                      {/* Interactive Hover Overlay Tag */}
-                      <div className="absolute top-6 right-6 p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-none group-hover:bg-[#9BD4D7] group-hover:text-black text-white transition-all duration-300">
-                        <ArrowUpRight className="w-5 h-5 group-hover:rotate-45 transition-transform duration-300" />
-                      </div>
                     </div>
                   </div>
 
@@ -102,7 +96,7 @@ export function ProjectSection() {
 
                       {/* Accolades Pills */}
                       {project.awards && (
-                        <div className="mt-6 flex flex-wrap gap-2">
+                        <div className="mt-5 flex flex-wrap gap-2">
                           {project.awards.map((award, i) => (
                             <span
                               key={i}
@@ -114,30 +108,11 @@ export function ProjectSection() {
                         </div>
                       )}
                     </div>
-
-                    {/* Bottom Action */}
-                    <div className="mt-8 pt-6 border-t border-white/[0.08] flex items-center justify-between">
-                      <span className="text-[11px] font-editorial-mono text-white/40 uppercase tracking-[0.2em] group-hover:text-white transition-colors">
-                        EXPLORE CASE STUDY
-                      </span>
-                      <Plus className="w-4 h-4 text-white/40 group-hover:text-[#9BD4D7] transition-colors" />
-                    </div>
                   </div>
                 </div>
               </article>
             );
           })}
-        </div>
-
-        {/* View All Works Footer Button */}
-        <div className="mt-24 md:mt-32 pt-12 border-t border-white/[0.08] flex justify-center">
-          <a
-            href="#projects"
-            className="group relative inline-flex items-center gap-3 px-8 py-4 border border-white/20 hover:border-[#9BD4D7] text-xs font-editorial-mono tracking-[0.25em] uppercase text-white hover:text-[#9BD4D7] transition-all duration-300"
-          >
-            <span>( VIEW ALL WORKS )</span>
-            <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
         </div>
       </div>
     </section>

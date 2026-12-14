@@ -72,7 +72,7 @@ export function Header({ onOpenMenu, onOpenContact }: HeaderProps) {
           {/* Minimal Borderless Menu Button with Larger Size */}
           <button
             onClick={onOpenMenu}
-            className="flex items-center gap-3.5 py-1.5 text-white/90 hover:text-white transition-colors group focus:outline-none"
+            className="flex items-center gap-3.5 min-h-[44px] px-2 -mr-2 text-white/90 hover:text-white transition-colors group focus:outline-none"
             aria-label="Open Navigation Menu"
           >
             <span className="text-sm md:text-base font-editorial-mono tracking-[0.24em] uppercase text-white/70 group-hover:text-white transition-colors">
