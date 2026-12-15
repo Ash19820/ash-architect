@@ -2,7 +2,6 @@
 
 import React from "react";
 import { awardsList } from "@/data/studio";
-import { ArrowUpRight } from "lucide-react";
 
 export function NewsMarquee() {
   // Duplicate awards list for seamless infinite loop
@@ -11,10 +10,10 @@ export function NewsMarquee() {
   return (
     <section
       id="news"
-      className="relative w-full py-28 md:py-36 bg-[#060606] border-t border-white/[0.06] overflow-hidden"
+      className="relative w-full py-16 sm:py-24 md:py-36 bg-[#060606] border-t border-white/[0.06] overflow-hidden"
     >
-      <div className="max-w-[1720px] mx-auto px-6 md:px-12 mb-12">
-        <div className="flex items-center justify-between pb-6 border-b border-white/[0.08]">
+      <div className="max-w-[1720px] mx-auto px-5 sm:px-6 md:px-12 mb-10 sm:mb-12">
+        <div className="flex items-center justify-between pb-5 sm:pb-6 border-b border-white/[0.08]">
           <span className="text-[12px] md:text-[13px] font-editorial-mono tracking-[0.25em] text-[#9BD4D7] uppercase">
             ( NEWS & RECOGNITION )
           </span>
@@ -24,17 +23,17 @@ export function NewsMarquee() {
         </div>
       </div>
 
-      {/* Infinite Horizontal Marquee Track */}
-      <div className="relative w-full overflow-hidden flex select-none py-4">
+      {/* Infinite Horizontal Marquee Track (pauses on hover/touch for readability) */}
+      <div className="relative w-full overflow-hidden flex select-none py-4 group/marquee">
         {/* Subtle Edge Fade Masks */}
-        <div className="absolute left-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-r from-[#060606] to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-24 md:w-48 bg-gradient-to-l from-[#060606] to-transparent z-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-24 md:w-48 bg-gradient-to-r from-[#060606] to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-12 sm:w-24 md:w-48 bg-gradient-to-l from-[#060606] to-transparent z-10 pointer-events-none" />
 
-        <div className="animate-marquee flex items-stretch gap-6 md:gap-8 px-4">
+        <div className="animate-marquee group-hover/marquee:[animation-play-state:paused] flex items-stretch gap-5 sm:gap-6 md:gap-8 px-4">
           {marqueeItems.map((item, idx) => (
             <div
               key={idx}
-              className="flex-shrink-0 w-[340px] sm:w-[420px] p-6 md:p-8 bg-white/[0.02] border border-white/[0.08] hover:border-[#9BD4D7]/50 hover:bg-white/[0.04] transition-all duration-300 flex flex-col justify-between group"
+              className="flex-shrink-0 w-[300px] sm:w-[420px] p-5 sm:p-6 md:p-8 bg-white/[0.02] border border-white/[0.08] hover:border-[#9BD4D7]/40 hover:bg-white/[0.04] transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between text-[10px] font-editorial-mono tracking-[0.2em] text-white/40 mb-4">
@@ -53,9 +52,9 @@ export function NewsMarquee() {
                 </p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-editorial-mono text-white/40 uppercase tracking-[0.15em] group-hover:text-white transition-colors">
+              <div className="mt-6 sm:mt-8 pt-4 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-editorial-mono text-white/40 uppercase tracking-[0.15em]">
                 <span>{item.location}</span>
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <span className="text-white/25">HONOR</span>
               </div>
             </div>
           ))}

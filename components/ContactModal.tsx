@@ -25,10 +25,17 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
       document.body.style.overflow = "";
       setSubmitted(false);
     }
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (isOpen && e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [isOpen]);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -90,7 +97,7 @@ export function ContactModal({ isOpen, onClose }: ContactModalProps) {
                 <input
                   required
                   type="text"
-                  placeholder="e.g. Elena Rostova"
+                  placeholder="e.g. Vikramaditya Rao"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full bg-white/[0.03] border border-white/[0.1] px-4 py-3 text-base sm:text-xs md:text-sm font-editorial-mono text-white placeholder-white/20 focus:outline-none focus:border-[#9BD4D7] transition-colors"

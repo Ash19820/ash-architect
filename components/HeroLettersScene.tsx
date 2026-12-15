@@ -464,6 +464,8 @@ export function HeroLettersScene() {
     const startTime = performance.now();
     const currentMouse = new THREE.Vector2();
 
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const animate = () => {
       if (!isInView) return;
       animationFrameId = requestAnimationFrame(animate);
@@ -481,7 +483,7 @@ export function HeroLettersScene() {
         const isHovered = item === hoveredLetter;
         const mat = item.mesh.material as THREE.MeshPhysicalMaterial;
 
-        // Tactile hover / drag feedback: gentle swell + subtle cyan rim glow
+        // Tactile hover / drag feedback: gentle swell + subtle white rim glow
         const targetScale = isActive ? baseScale * 1.08 : isHovered ? baseScale * 1.05 : baseScale;
         const nextScale = item.mesh.scale.x + (targetScale - item.mesh.scale.x) * 0.12;
         item.mesh.scale.setScalar(nextScale);
@@ -491,16 +493,19 @@ export function HeroLettersScene() {
 
         // If this letter is not actively being dragged, apply floating physics
         if (!isActive) {
-          // Floating wave offset
-          const floatY =
-            Math.sin(elapsedTime * item.floatSpeed + item.phaseOffset) *
-            item.floatAmp;
-          const floatRotZ =
-            Math.cos(elapsedTime * (item.floatSpeed * 0.8) + item.phaseOffset) *
-            0.06;
-          const floatRotY =
-            Math.sin(elapsedTime * (item.floatSpeed * 0.6) + item.phaseOffset) *
-            0.05;
+          // Floating wave offset (disabled when prefers-reduced-motion is set)
+          const floatY = prefersReducedMotion
+            ? 0
+            : Math.sin(elapsedTime * item.floatSpeed + item.phaseOffset) *
+              item.floatAmp;
+          const floatRotZ = prefersReducedMotion
+            ? 0
+            : Math.cos(elapsedTime * (item.floatSpeed * 0.8) + item.phaseOffset) *
+              0.06;
+          const floatRotY = prefersReducedMotion
+            ? 0
+            : Math.sin(elapsedTime * (item.floatSpeed * 0.6) + item.phaseOffset) *
+              0.05;
 
           const anchorPos = item.basePosition.clone();
           anchorPos.y += floatY;

@@ -104,7 +104,7 @@ export function Footer() {
 
           <div className="flex items-center gap-6">
             <span className="hover:text-white/60 transition-colors">
-              ORIGINAL DESIGN SYSTEM RECONSTRUCTION
+              CRAFTED IN NEW DELHI, INDIA
             </span>
             <button
               onClick={scrollToTop}

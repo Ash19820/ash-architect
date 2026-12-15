@@ -52,6 +52,6 @@ export const projects: Project[] = [
     location: "GOA, IN",
     year: "2023",
     image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1800&q=80",
-    description: "Raw cast concrete embedded directly into the Aegean basalt cliffs, framing oceanic horizons with stark precision."
+    description: "Raw cast concrete embedded directly into the Konkan basalt cliffs, framing oceanic horizons with stark precision."
   }
 ];

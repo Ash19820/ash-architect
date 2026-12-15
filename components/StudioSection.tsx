@@ -58,7 +58,7 @@ export function StudioSection() {
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-white/[0.02] group">
               <Image
-                src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
+                src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
                 alt="ARUN Architects Studio Space"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
